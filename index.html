@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -37,11 +37,11 @@
     <section class="sprint" aria-label="Sprint summary">
       <div>
         <h2>Sprint 1: Launch the landing page</h2>
-        <p>Dec 14 to Dec 25 &middot; 6 tasks</p>
+        <p>Dec 14 to Dec 25 &middot; <span id="total">0</span> tasks</p>
       </div>
-      <div class="progress" role="img" aria-label="2 of 6 tasks done">
-        <div class="progress-bar"><span style="width:33%"></span></div>
-        <small>2 of 6 done</small>
+      <div class="progress" role="img" id="progress" aria-live="polite">
+        <div class="progress-bar"><span id="bar" style="width:0%"></span></div>
+        <small id="progress-text">0 of 0 done</small>
       </div>
     </section>
 
@@ -51,28 +51,10 @@
       <section class="column column-todo" data-column="todo" aria-labelledby="h-todo">
         <header class="column-head">
           <h3 id="h-todo">To Do</h3>
-          <span class="count">2</span>
+          <span class="count">0</span>
         </header>
-        <ul class="card-list">
-          <li class="card" draggable="true" data-id="t1">
-            <span class="tag tag-design">Design</span>
-            <h4>Sketch the homepage wireframe</h4>
-            <p>Header, hero and three feature blocks on paper first.</p>
-            <footer class="card-foot">
-              <span class="due">Due Dec 19</span>
-              <button class="icon-btn" type="button" aria-label="Delete task">&times;</button>
-            </footer>
-          </li>
-          <li class="card" draggable="true" data-id="t2">
-            <span class="tag tag-content">Content</span>
-            <h4>Write the product description</h4>
-            <p>Keep it under 80 words and use plain language.</p>
-            <footer class="card-foot">
-              <span class="due">Due Dec 21</span>
-              <button class="icon-btn" type="button" aria-label="Delete task">&times;</button>
-            </footer>
-          </li>
-        </ul>
+        <ul class="card-list"></ul>
+        <p class="empty" hidden>No tasks here yet</p>
         <button class="add-inline" type="button">+ Add a task</button>
       </section>
 
@@ -80,28 +62,10 @@
       <section class="column column-doing" data-column="doing" aria-labelledby="h-doing">
         <header class="column-head">
           <h3 id="h-doing">In Progress</h3>
-          <span class="count">2</span>
+          <span class="count">0</span>
         </header>
-        <ul class="card-list">
-          <li class="card" draggable="true" data-id="t3">
-            <span class="tag tag-dev">Development</span>
-            <h4>Build the navigation bar</h4>
-            <p>Flexbox layout with a menu that collapses on mobile.</p>
-            <footer class="card-foot">
-              <span class="due">Due Dec 20</span>
-              <button class="icon-btn" type="button" aria-label="Delete task">&times;</button>
-            </footer>
-          </li>
-          <li class="card" draggable="true" data-id="t4">
-            <span class="tag tag-design">Design</span>
-            <h4>Pick a colour palette</h4>
-            <p>Four colours with enough contrast for text.</p>
-            <footer class="card-foot">
-              <span class="due">Due Dec 20</span>
-              <button class="icon-btn" type="button" aria-label="Delete task">&times;</button>
-            </footer>
-          </li>
-        </ul>
+        <ul class="card-list"></ul>
+        <p class="empty" hidden>No tasks here yet</p>
         <button class="add-inline" type="button">+ Add a task</button>
       </section>
 
@@ -109,37 +73,19 @@
       <section class="column column-done" data-column="done" aria-labelledby="h-done">
         <header class="column-head">
           <h3 id="h-done">Done</h3>
-          <span class="count">2</span>
+          <span class="count">0</span>
         </header>
-        <ul class="card-list">
-          <li class="card is-done" draggable="true" data-id="t5">
-            <span class="tag tag-dev">Development</span>
-            <h4>Set up the project folder</h4>
-            <p>index.html, style.css and a Git repository.</p>
-            <footer class="card-foot">
-              <span class="due">Finished Dec 15</span>
-              <button class="icon-btn" type="button" aria-label="Delete task">&times;</button>
-            </footer>
-          </li>
-          <li class="card is-done" draggable="true" data-id="t6">
-            <span class="tag tag-content">Content</span>
-            <h4>Collect reference websites</h4>
-            <p>Five Kanban boards saved for inspiration.</p>
-            <footer class="card-foot">
-              <span class="due">Finished Dec 16</span>
-              <button class="icon-btn" type="button" aria-label="Delete task">&times;</button>
-            </footer>
-          </li>
-        </ul>
+        <ul class="card-list"></ul>
+        <p class="empty" hidden>No tasks here yet</p>
         <button class="add-inline" type="button">+ Add a task</button>
       </section>
 
     </div>
   </main>
 
-  <!-- Add task form: layout only for Week 1, wired up with JavaScript in Week 2 -->
+  <!-- Add task form -->
   <dialog id="add-dialog" class="dialog">
-    <form method="dialog">
+    <form method="dialog" id="task-form">
       <h2>New task</h2>
       <label>Title
         <input type="text" name="title" placeholder="What needs to be done?" required>
@@ -147,9 +93,12 @@
       <label>Description
         <textarea name="desc" rows="3" placeholder="Add a short note"></textarea>
       </label>
+      <label>Due date
+        <input type="date" name="due">
+      </label>
       <div class="row">
         <label>Column
-          <select name="column">
+          <select name="column" id="column-select">
             <option value="todo">To Do</option>
             <option value="doing">In Progress</option>
             <option value="done">Done</option>
@@ -164,17 +113,12 @@
         </label>
       </div>
       <div class="dialog-actions">
-        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
         <button class="btn btn-primary" value="save">Save task</button>
       </div>
     </form>
   </dialog>
 
-  <script>
-    // Week 1 only: open and close the form so the layout can be shown off.
-    const dlg = document.getElementById('add-dialog');
-    document.querySelectorAll('#open-add, .add-inline')
-      .forEach(b => b.addEventListener('click', () => dlg.showModal()));
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

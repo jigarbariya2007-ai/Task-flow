@@ -160,13 +160,43 @@ main { padding: 24px clamp(16px, 4vw, 40px) 48px; max-width: 1280px; margin: 0 a
 .dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
-  .board {
-    grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%;
-    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
-  }
-  .column { scroll-snap-align: start; }
+.column { min-width: 0; }
+
+/* Tablet: 2 columns, Done wraps below */
+@media (max-width: 1000px) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Phone: columns stack one under another */
+@media (max-width: 640px) {
+  .board { grid-template-columns: 1fr; gap: 16px; }
+  .column { min-height: 0; }
+
+  .topbar { flex-direction: column; align-items: stretch; }
+  .topbar-actions { width: 100%; }
+  .search { flex: 1; }
+  .search input { width: 100%; }
+
+  .sprint { flex-direction: column; align-items: stretch; }
+  .progress { min-width: 0; }
+  .row { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- Week 2 additions ---------- */
+.card-actions { display: flex; gap: 2px; }
+.icon-btn { font-size: 1.3rem; }
+.icon-btn:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
+.icon-btn:disabled { opacity: .3; cursor: not-allowed; }
+.icon-btn-danger:hover:not(:disabled) { background: #fde2e2; color: #b42318; }
+
+.empty {
+  margin: 8px 0 0; padding: 18px; text-align: center;
+  color: var(--muted); font-size: .9rem;
+  border: 2px dashed #c3cde0; border-radius: var(--radius);
+}
+.empty[hidden] { display: none; }
+.card { cursor: default; }
