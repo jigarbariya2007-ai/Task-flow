@@ -200,3 +200,38 @@ main { padding: 24px clamp(16px, 4vw, 40px) 48px; max-width: 1280px; margin: 0 a
 }
 .empty[hidden] { display: none; }
 .card { cursor: default; }
+
+/* Done cards: no line through the text */
+.card.is-done h4,
+.card.is-done p { text-decoration: none; }
+.card.is-done { opacity: 1; }
+
+/* ---------- Week 3 additions ---------- */
+.data-tools {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 20px; padding: 10px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.save-status { color: var(--muted); font-size: .85rem; }
+.save-status.is-error { color: #b42318; font-weight: 600; }
+.tool-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-small { padding: 6px 14px; font-size: .85rem; background: var(--paper); border-color: var(--line); }
+.btn-small:hover { background: #dfe6f1; }
+.btn-danger-outline { color: #b42318; }
+.btn-danger-outline:hover { background: #fde2e2; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-weight: 500; box-shadow: 0 8px 24px rgba(18,32,58,.3);
+  transition: opacity .2s, transform .2s; z-index: 50;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-error { background: #b42318; }
+
+@media (max-width: 640px) {
+  .data-tools { flex-direction: column; align-items: stretch; }
+  .tool-buttons .btn-small { flex: 1 1 calc(50% - 8px); }
+}

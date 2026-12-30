@@ -1,0 +1,9 @@
+[
+  { "title": "Sketch the homepage wireframe", "desc": "Header, hero and three feature blocks on paper first.", "column": "todo",  "tag": "Design",      "due": "2026-12-19" },
+  { "title": "Write the product description", "desc": "Keep it under 80 words and use plain language.",      "column": "todo",  "tag": "Content",     "due": "2026-12-21" },
+  { "title": "Plan the footer links",         "desc": "About, contact and social media links.",              "column": "todo",  "tag": "Content",     "due": "2026-12-22" },
+  { "title": "Build the navigation bar",      "desc": "Flexbox layout with a menu that collapses on mobile.", "column": "doing", "tag": "Development", "due": "2026-12-20" },
+  { "title": "Pick a colour palette",         "desc": "Four colours with enough contrast for text.",         "column": "doing", "tag": "Design",      "due": "2026-12-20" },
+  { "title": "Set up the project folder",     "desc": "index.html, style.css and a Git repository.",         "column": "done",  "tag": "Development", "due": "2026-12-15" },
+  { "title": "Collect reference websites",    "desc": "Five Kanban boards saved for inspiration.",           "column": "done",  "tag": "Content",     "due": "2026-12-16" }
+]

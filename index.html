@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -42,6 +42,17 @@
       <div class="progress" role="img" id="progress" aria-live="polite">
         <div class="progress-bar"><span id="bar" style="width:0%"></span></div>
         <small id="progress-text">0 of 0 done</small>
+      </div>
+    </section>
+
+    <section class="data-tools" aria-label="Data tools">
+      <p class="save-status" id="save-status" aria-live="polite">Saved in this browser</p>
+      <div class="tool-buttons">
+        <button class="btn btn-small" id="btn-starter" type="button">Load starter data</button>
+        <button class="btn btn-small" id="btn-import" type="button">Import JSON</button>
+        <button class="btn btn-small" id="btn-export" type="button">Export JSON</button>
+        <button class="btn btn-small btn-danger-outline" id="btn-clear" type="button">Clear all</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
       </div>
     </section>
 
@@ -118,6 +129,8 @@
       </div>
     </form>
   </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
